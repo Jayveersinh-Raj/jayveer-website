@@ -44,4 +44,6 @@ If you use Gujarati letters that are not on the page yet, the trimmed font in `s
 
 Pushing to `main` builds and publishes through GitHub Actions. This needs **Settings → Pages → Source → GitHub Actions** to be selected once.
 
+The site before this one, an HTML5 UP template, is kept in the history under the tag `old-site`.
+
 The font is [Anek Gujarati](https://github.com/EkType/Anek) by Ek Type, under the SIL Open Font License (`src/fonts/LICENSE.txt`).

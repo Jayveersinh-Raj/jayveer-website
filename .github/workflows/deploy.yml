@@ -26,12 +26,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - id: pages
-        uses: actions/configure-pages@v6
+      - uses: actions/configure-pages@v6
       - run: npm ci
       - run: npm run build
-        env:
-          VITE_SITE_URL: ${{ steps.pages.outputs.base_url }}/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
