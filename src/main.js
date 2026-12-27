@@ -40,7 +40,8 @@ function read() {
     const open = Math.min(groups.length - 1, Math.floor(pin * groups.length));
     if (into > 0.42 && left > 0.42) group = open;
     t = i + (into < 0.5 ? into * 0.6 : left < 0.5 ? 1 - left * 0.6 : 0.3 + 0.4 * pin);
-    skyTop = Math.max(0, b.top - scrollY) || Math.min(0, b.top + b.h - vh - scrollY);
+    // Where the pinned panel really is: on short windows it sits partly above the screen.
+    skyTop = Math.min(Math.max(b.top - scrollY, parseFloat(b.panel.style.top) || 0), b.top + b.h - b.panel.offsetHeight - scrollY);
     groups.forEach((g, k) => { g.classList.toggle('on', k === open); g.querySelector('button').setAttribute('aria-current', k === open); });
   }
 

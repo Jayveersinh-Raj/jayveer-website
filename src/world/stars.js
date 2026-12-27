@@ -11,12 +11,12 @@ const MAX = 24, DEPTH = 40;
 function layout(count, seed, W, H, wide) {
   const r = rng(700 + seed * 31), out = [];
   const x0 = wide ? Math.max(W * 0.46, 520) : W * 0.12, x1 = wide ? Math.max(x0 + 60, W - 330) : W * 0.88;
-  const y0 = wide ? 112 : 84, y1 = wide ? H - 64 : H * 0.4, row = (y1 - y0) / Math.max(1, count - 1);
+  const short = H < 660, y0 = wide ? (short ? 78 : 112) : 84, y1 = wide ? H - (short ? 28 : 64) : H * 0.4, row = (y1 - y0) / Math.max(1, count - 1);
   let side = r() < 0.5;
   for (let i = 0; i < count; i++) {
     const q = side ? r() * 0.4 : 0.55 + r() * 0.45;
     if (r() < 0.82) side = !side;
-    out.push([x0 + (x1 - x0) * q, y0 + row * i + (r() - 0.5) * row * (wide ? 0.24 : 0.9)]);
+    out.push([x0 + (x1 - x0) * q, y0 + row * i + (r() - 0.5) * row * (wide ? (row > 32 ? 0.24 : 0) : 0.9)]);
   }
   return out;
 }
